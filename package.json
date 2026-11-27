@@ -1,0 +1,27 @@
+{
+  "name": "treeflow-admin-mcp",
+  "version": "0.1.0",
+  "description": "MCP del Admin de Treeflow: consultar y administrar la plataforma (workspaces, bots, instancia, actualizaciones, publicaciones) desde Claude u otro cliente MCP",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": { "treeflow-admin-mcp": "./dist/index.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "start": "node dist/index.js",
+    "test": "tsc && node --test test/*.test.mjs"
+  },
+  "keywords": ["mcp", "model-context-protocol", "treeflow", "admin", "claude"],
+  "author": "Treeflow Team",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "typescript": "^5.7.3"
+  }
+}
