@@ -44,8 +44,9 @@ test('con sólo lectura no ofrece ninguna que cambie, y marca las delicadas', as
   assert.ok(lista.length > 5 && lista.every((t) => t.annotations?.readOnlyHint === true));
   const todas = (await (await conectar(cliente)).listTools()).tools;
   assert.equal(todas.length, HERRAMIENTAS.length);
-  assert.equal(todas.find((t) => t.name === 'admin_apagado_general').annotations.destructiveHint, true);
-  assert.ok(!todas.some((t) => /consola|reparar|migracion|clave/.test(t.name)), 'nada de lo que el servidor no deja a una clave');
+  assert.equal(todas.find((t) => t.name === 'admin_actualizar').annotations.destructiveHint, true);
+  assert.ok(!lista.some((t) => t.name === 'admin_logs'), 'los logs piden una clave de cambios');
+  assert.ok(!todas.some((t) => /consola|reparar|migracion|clave|apagado|pago/.test(t.name)), 'nada de lo que el servidor no deja a una clave');
 });
 
 test('un error de Treeflow llega con su detalle', async () => {

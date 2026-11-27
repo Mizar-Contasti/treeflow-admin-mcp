@@ -50,7 +50,7 @@ En Claude Code: `claude mcp add treeflow-admin -e TREEFLOW_URL=… -e TREEFLOW_A
 | `admin_workspaces` / `admin_workspace` | Los workspaces con su plan y estado, y el detalle de uno |
 | `admin_bots` | Los bots con sus cifras de uso |
 | `admin_bitacora` | Quién hizo qué en el Admin (también con claves) |
-| `admin_logs` | Los logs del servidor en un rango |
+| `admin_logs` | Los logs del servidor en un rango (pide una clave de «Lectura y cambios»: traen líneas de todos los workspaces) |
 | `admin_instancia` | Licencia, versión, versiones publicadas, actualización en curso o programada |
 | `admin_servidor` / `admin_dominio` / `admin_correo` | Configuración › Servidor, Dominio y HTTPS, Correo (sin secretos) |
 | `admin_diagnostico` | Qué llega y qué no, probado desde el servidor |
@@ -63,7 +63,6 @@ En Claude Code: `claude mcp add treeflow-admin -e TREEFLOW_URL=… -e TREEFLOW_A
 | `admin_suspender_workspace` / `admin_reactivar_workspace` | Suspender o reactivar un cliente |
 | `admin_cambiar_plan` | Cambiar el plan y sus límites (nunca borra nada) |
 | `admin_apagar_bot` / `admin_encender_bot`, `…_bots_del_workspace` | Apagar o encender bots |
-| `admin_apagado_general` | El apagado de emergencia de todos los bots (pide confirmar) |
 | `admin_comprobar_licencia` | Preguntar al Maestro ahora |
 | `admin_actualizar`, `admin_programar_actualizacion`, `admin_cancelar_actualizacion_programada` | Actualizar la instancia |
 | `admin_cambiar_servidor` | Las variables de Configuración › Servidor |
@@ -73,8 +72,10 @@ En Claude Code: `claude mcp add treeflow-admin -e TREEFLOW_URL=… -e TREEFLOW_A
 
 Lo decide el servidor de Treeflow, no este MCP, así que tampoco se puede con otro cliente:
 
+- El servidor sólo deja a una clave las rutas de esta lista; cualquier otra, también las que se añadan mañana, se rechaza.
 - Nada de la **consola** del servidor, **Reparar instalación**, la **migración**, **Dominio y HTTPS** (cambiarlo), activar la
-  licencia ni las credenciales del **correo**.
+  licencia, las credenciales del **correo**, los ajustes básicos, los **pagos** ni el **apagado general** de los bots.
+- No vuelve a una **versión anterior**.
 - No **entra a un workspace** como si fuera alguien ni **borra** workspaces.
 - No toca tu **cuenta** ni crea, lista o revoca **claves**: eso, sólo con tu sesión en el Admin.
 - Con «Sólo lectura», nada que no sea leer.

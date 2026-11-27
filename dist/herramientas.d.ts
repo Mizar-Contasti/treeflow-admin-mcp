@@ -5,6 +5,7 @@ export interface Herramienta {
     descripcion: string;
     escribe: boolean;
     delicada?: boolean;
+    conClaveDeCambios?: boolean;
     parametros: z.ZodRawShape;
     hacer: (c: ClienteDelAdmin, a: any) => Promise<unknown>;
 }
